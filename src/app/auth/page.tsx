@@ -40,9 +40,9 @@ export default function AuthPage() {
             <Sparkles size={26} style={{ color: 'var(--accent2)' }} />
           </div>
           <h1 style={{ fontWeight: 800, fontSize: 26, marginBottom: 4 }}>
-            <span className="grad">InternTrack</span>
+            <span className="grad">InternTracker</span>
           </h1>
-          <p style={{ color: 'var(--t3)', fontSize: 13.5 }}>UM FSKTM Industrial Training System</p>
+          <p style={{ color: 'var(--t3)', fontSize: 13.5 }}>Track my intership experience</p>
         </div>
 
         <div className="card" style={{ padding: '32px 28px' }}>
@@ -64,7 +64,7 @@ export default function AuthPage() {
                 <label className="inp-label">Full Name</label>
                 <div style={{ position: 'relative' }}>
                   <User size={15} style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--t3)' }} />
-                  <input className="inp" placeholder="Jayasharma Naidu A/L N.D. Narendran" value={form.name}
+                  <input className="inp" placeholder="Nowesh Kumar A/L Selvakkumaran" value={form.name}
                     onChange={e => set('name', e.target.value)} style={{ paddingLeft: 36 }} />
                 </div>
               </div>

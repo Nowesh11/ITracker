@@ -164,23 +164,23 @@ export default function SettingsPage() {
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
             <Field
               label="Full Name"
-              placeholder="Jayasharma Naidu A/L N.D. Narendran"
+              placeholder="Nowesh Kumar A/L Selvakkumaran"
               value={name}
               onChange={setName}
               full
             />
-            <Field label="Matric Number" placeholder="23004956" value={matric} onChange={setMatric} />
+            <Field label="Matric Number" placeholder="22004801" value={matric} onChange={setMatric} />
             <Field label="Degree Programme" placeholder="Bachelor of Computer Science" value={degree} onChange={setDegree} />
-            <Field label="Specialisation" placeholder="Software Engineering" value={specialisation} onChange={setSpecialisation} />
+            <Field label="Specialisation" placeholder="Multimedia Computing" value={specialisation} onChange={setSpecialisation} />
             <Field
               label="Faculty Supervisor"
-              placeholder="Assoc. Prof. Dr. Raja Jamilah Binti Raja Yusof"
+              placeholder="Prof "
               value={facultySupervisor}
               onChange={setFacultySupervisor}
               full
             />
-            <Field label="Semester" placeholder="Semester 1" value={semester} onChange={setSemester} />
-            <Field label="Academic Session" placeholder="Session 2024/2025" value={session} onChange={setSession} />
+            <Field label="Semester" placeholder="Semester 2" value={semester} onChange={setSemester} />
+            <Field label="Academic Session" placeholder="Session 2025/2026" value={session} onChange={setSession} />
           </div>
         </div>
       )}
@@ -194,26 +194,26 @@ export default function SettingsPage() {
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
             <Field
               label="Company Name"
-              placeholder="Maxis Communications Berhad"
+              placeholder="Jabil Circuit"
               value={company}
               onChange={setCompany}
               full
             />
             <Field
               label="Industry Supervisor Name"
-              placeholder="Mr. Norazizan Bin Mohamad"
+              placeholder="Madam JuJu Chuah"
               value={supervisorName}
               onChange={setSupervisorName}
             />
             <Field
               label="Supervisor Designation"
-              placeholder="Head of Department"
+              placeholder="Sr.Manager"
               value={supervisorDesignation}
               onChange={setSupervisorDesignation}
             />
             <Field
               label="Department"
-              placeholder="OSS Engineering, Operations and Assurance"
+              placeholder="Engineering"
               value={supervisorDept}
               onChange={setSupervisorDept}
               full
