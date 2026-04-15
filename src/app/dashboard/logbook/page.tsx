@@ -213,14 +213,116 @@ function LogbookInner() {
             <div style={{ fontSize: 12, color: 'var(--t3)', marginBottom: 10 }}>Describe what you did this week in a few words — AI will generate all 5 days of the logbook</div>
             <textarea className="inp" rows={2} placeholder="e.g. Worked on SelenOSS frontend in React, fixed CORS issues, did Postman API testing, attended weekly standup..." value={cur.weekBrief} onChange={e => upd({ ...cur, weekBrief: e.target.value })} style={{ marginBottom: 10 }} />
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              {/* Skills + Tools (TAG SYSTEM FIXED) */}
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              
+              {/* SKILLS */}
               <div style={{ flex: 1, minWidth: 200 }}>
-                <label className="inp-label">Skills Learned (comma separated)</label>
-                <input className="inp" placeholder="e.g. React, Selenium, REST API, Python" value={(cur.skillsLearned || []).join(', ')} onChange={e => upd({ ...cur, skillsLearned: e.target.value.split(',').map(s => s.trim()).filter(Boolean) })} />
+                <label className="inp-label">Skills Learned</label>
+
+                {/* TAGS */}
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 8 }}>
+                  {(cur.skillsLearned || []).map((tag, i) => (
+                    <div
+                      key={i}
+                      style={{
+                        padding: '5px 10px',
+                        background: 'rgba(99,102,241,0.15)',
+                        border: '1px solid rgba(99,102,241,0.3)',
+                        borderRadius: 20,
+                        fontSize: 12,
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 6
+                      }}
+                    >
+                      {tag}
+                      <span
+                        onClick={() => {
+                          const updated = (cur.skillsLearned || []).filter((_, idx) => idx !== i);
+                          upd({ ...cur, skillsLearned: updated });
+                        }}
+                        style={{ cursor: 'pointer', fontWeight: 700 }}
+                      >
+                        ×
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* INPUT */}
+                <input
+                  className="inp"
+                  placeholder="Type skill and press Enter"
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault();
+                      const value = e.currentTarget.value.trim();
+                      if (!value) return;
+
+                      const updated = [...(cur.skillsLearned || []), value];
+                      upd({ ...cur, skillsLearned: updated });
+
+                      e.currentTarget.value = '';
+                    }
+                  }}
+                />
               </div>
+
+              {/* TOOLS */}
               <div style={{ flex: 1, minWidth: 200 }}>
-                <label className="inp-label">Tools Used (comma separated)</label>
-                <input className="inp" placeholder="e.g. VS Code, Postman, IntelliJ, DBeaver" value={(cur.toolsUsed || []).join(', ')} onChange={e => upd({ ...cur, toolsUsed: e.target.value.split(',').map(s => s.trim()).filter(Boolean) })} />
+                <label className="inp-label">Tools Used</label>
+
+                {/* TAGS */}
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 8 }}>
+                  {(cur.toolsUsed || []).map((tag, i) => (
+                    <div
+                      key={i}
+                      style={{
+                        padding: '5px 10px',
+                        background: 'rgba(34,197,94,0.15)',
+                        border: '1px solid rgba(34,197,94,0.3)',
+                        borderRadius: 20,
+                        fontSize: 12,
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 6
+                      }}
+                    >
+                      {tag}
+                      <span
+                        onClick={() => {
+                          const updated = (cur.toolsUsed || []).filter((_, idx) => idx !== i);
+                          upd({ ...cur, toolsUsed: updated });
+                        }}
+                        style={{ cursor: 'pointer', fontWeight: 700 }}
+                      >
+                        ×
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* INPUT */}
+                <input
+                  className="inp"
+                  placeholder="Type tool and press Enter"
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault();
+                      const value = e.currentTarget.value.trim();
+                      if (!value) return;
+
+                      const updated = [...(cur.toolsUsed || []), value];
+                      upd({ ...cur, toolsUsed: updated });
+
+                      e.currentTarget.value = '';
+                    }
+                  }}
+                />
               </div>
+
+            </div>
             </div>
             <button onClick={aiWeek} disabled={!!aiLoading || !cur.weekBrief.trim()} className="btn btn-primary btn-sm" style={{ marginTop: 12 }}>
               {aiLoading === 'week' ? <span className="spin" /> : <Sparkles size={13} />}
